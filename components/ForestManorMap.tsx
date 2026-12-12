@@ -17,4 +17,8 @@ export function ForestManorMap({
   );
 }
 
+export function ForestManorEnvironment(props: Record<string, unknown>) {
+  return <ForestManorMap {...(props as ForestManorMapProps)} />;
+}
+
 export default ForestManorMap;
