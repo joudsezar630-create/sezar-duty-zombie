@@ -280,4 +280,70 @@ export function getHudItemRect(
   const cw = Math.max(320, Math.round(stageW));
   const ch = Math.max(260, Math.round(stageH));
   const base = getDefaultHudItemBase(id, cw, ch);
-  const meta = HUD_CONTROL_ITEMS.find((i) => i
+  const meta = HUD_CONTROL_ITEMS.find((i) => i.id === id);
+  const ov = settings.buttonOverrides?.[id] ?? DEFAULT_HUD_CONTROL_OVERRIDE;
+  const globalScale = meta?.isTouchControl
+    ? Math.max(0.8, Math.min(1.25, settings.controlsScale))
+    : Math.max(0.75, Math.min(1.25, settings.hudScale));
+  const effScale = Math.max(0.55, Math.min(1.65, ov.scale * globalScale));
+  const globalOpacity = Math.max(0.45, Math.min(1.0, settings.hudOpacity));
+  const effOpacity = Math.max(0.2, Math.min(1.0, globalOpacity * ov.opacity));
+  const left = Math.max(
+    4,
+    Math.min(Math.max(4, cw - base.width - 4), Math.round(base.left + ov.x)),
+  );
+  const top = Math.max(
+    4,
+    Math.min(Math.max(4, ch - base.height - 4), Math.round(base.top + ov.y)),
+  );
+  return {
+    left,
+    top,
+    width: base.width,
+    height: base.height,
+    defaultLeft: base.left,
+    defaultTop: base.top,
+    scale: effScale,
+    opacity: effOpacity,
+    visible: ov.visible,
+  };
+}
+
+export const GRAPHICS_PRESETS: Record<GraphicsPresetId, GraphicsSettings> = {
+  low: {
+    preset: 'low',
+    shadows: false,
+    resolutionScale: 0.75,
+    effectsLevel: 'low',
+    viewDistance: 46,
+    maxRagdolls: 3,
+  },
+  medium: {
+    preset: 'medium',
+    shadows: true,
+    resolutionScale: 1.0,
+    effectsLevel: 'medium',
+    viewDistance: 58,
+    maxRagdolls: 6,
+  },
+  high: {
+    preset: 'high',
+    shadows: true,
+    resolutionScale: 1.35,
+    effectsLevel: 'high',
+    viewDistance: 74,
+    maxRagdolls: 8,
+  },
+};
+
+export const DEFAULT_GRAPHICS_SETTINGS: GraphicsSettings = {
+  ...GRAPHICS_PRESETS.medium,
+};
+
+export const GAME_CONFIG: Record<string, number> = {
+  stickRadiusPx: 58,
+};
+
+export function getConfig(key: string): number {
+  return GAME_CONFIG[key] ?? 58;
+}
