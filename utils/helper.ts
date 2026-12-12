@@ -89,3 +89,29 @@ export function createFixedStepper(step: number, min = 0, max = Infinity) {
     },
   };
 }
+export function drawAsset(
+  ctx: CanvasRenderingContext2D | null | undefined,
+  ..._args: unknown[]
+): void {
+  if (!ctx) return;
+}
+
+export function drawBackground(
+  ctx: CanvasRenderingContext2D | null | undefined,
+  width = 1280,
+  height = 720,
+  color = '#090d16',
+): void {
+  if (!ctx) return;
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.fillRect(0, 0, width, height);
+  ctx.restore();
+}
+
+export function formatTime(seconds: number): string {
+  const total = Math.max(0, Math.floor(Number.isFinite(seconds) ? seconds : 0));
+  const mins = Math.floor(total / 60);
+  const secs = total % 60;
+  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
