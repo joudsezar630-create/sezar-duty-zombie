@@ -57,3 +57,6 @@ export function useIsMobile(breakpointPx = 768): boolean {
 
   return isMobile;
 }
+export const MenuOverlay: React.FC<Record<string, unknown>> = () => {
+  return null;
+};
