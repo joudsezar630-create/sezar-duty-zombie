@@ -2,6 +2,8 @@ import React from "react";
 
 export type SisiCampaignCutsceneState = Record<string, unknown> | string | null;
 export type ZombieAnimState = Record<string, unknown> | string | null;
+export type CampaignSezarCutsceneAnimState = Record<string, unknown> | string | null;
+export type GoofyCompanionAnimState = Record<string, unknown> | string | null;
 
 interface RagdollAndWeaponsProps {
   activeWeapon?: string;
@@ -20,6 +22,18 @@ export function RagdollAndWeapons({
       <mesh visible={false} />
     </group>
   );
+}
+
+export function DemonicBlackAura3D(props: Record<string, unknown>) {
+  return <group name="demonic-black-aura-3d" userData={props} />;
+}
+
+export function DragonVisual(props: Record<string, unknown>) {
+  return <group name="dragon-visual" userData={props} />;
+}
+
+export function GoofyCompanion3D(props: Record<string, unknown>) {
+  return <group name="goofy-companion-3d" userData={props} />;
 }
 
 export function ShalbanYellowAuraFlight3D(props: Record<string, unknown>) {
