@@ -18,6 +18,10 @@ export const userRpc: PlaygroundRpcClient = {
   notify: () => {},
 };
 
+export function useRpc(): PlaygroundRpcClient {
+  return userRpc;
+}
+
 export function usePlayground(
   _options?: Record<string, unknown>,
 ): PlaygroundController {
@@ -52,6 +56,7 @@ export function usePlaygroundResume(_callback?: () => void): boolean {
 
 export default {
   userRpc,
+  useRpc,
   usePlayground,
   usePlaygroundGameLifecycle,
   usePlaygroundResume,
