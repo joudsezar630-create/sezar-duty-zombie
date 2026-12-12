@@ -590,4 +590,136 @@ export interface ZoroScaryFormSpec {
 }
 
 export const ZORO_SCARY_FORMS: readonly ZoroScaryFormSpec[] = [
- 
+   {
+    id: 0,
+    nameAr: 'الظل المسكون • Abyssal Shadow',
+    auraRimColor: '#581c87',
+    tendrilAccent: '#14061f',
+    wispAccent: '#6b21a8',
+    vignetteAccentRgba: 'rgba(88, 28, 135, 0.54)',
+    armTint: '#2b1d33',
+  },
+  {
+    id: 1,
+    nameAr: 'شبح الفراغ • Hollow Phantom',
+    auraRimColor: '#cbd5e1',
+    tendrilAccent: '#0f172a',
+    wispAccent: '#e2e8f0',
+    vignetteAccentRgba: 'rgba(148, 163, 184, 0.42)',
+    armTint: '#363b47',
+  },
+  {
+    id: 2,
+    nameAr: 'كسوف الدم • Blood Eclipse',
+    auraRimColor: '#991b1b',
+    tendrilAccent: '#2a050b',
+    wispAccent: '#dc2626',
+    vignetteAccentRgba: 'rgba(153, 27, 27, 0.52)',
+    armTint: '#3a1a1f',
+  },
+  {
+    id: 3,
+    nameAr: 'تصدّع الهاوية • Void Fracture',
+    auraRimColor: '#a21caf',
+    tendrilAccent: '#1f0629',
+    wispAccent: '#d946ef',
+    vignetteAccentRgba: 'rgba(162, 28, 175, 0.5)',
+    armTint: '#32193d',
+  },
+];
+
+export const CHARACTERS: Record<CharacterId, CharacterSpec> = {
+  caesar: {
+    id: 'caesar',
+    nameAr: 'سيزار',
+    roleAr: 'القائد الأساسي • تعافٍ ذاتي',
+    appearanceAr: 'قائد تكتيكي بسترة مدرّعة داكنة وتفاصيل ذهبية',
+    abilityNameAr: 'نقاوة الروح',
+    abilityType: 'passive',
+    sleeveColor: '#1e293b',
+    gloveColor: '#0f172a',
+    accentColor: '#10b981',
+    hairColor: '#1f2937',
+    skinColor: '#e0b89c',
+    outfitColor: '#1e293b',
+  },
+  sisi: {
+    id: 'sisi',
+    nameAr: 'سيسي',
+    roleAr: 'مقاتلة الصدمة • هجوم دائري',
+    appearanceAr: 'بطلة حيوية بسترة قرمزية وردية وملامح مشرقة وعيون لامعة',
+    abilityNameAr: 'الغضب',
+    abilityType: 'active',
+    sleeveColor: '#9f1239',
+    gloveColor: '#3f1022',
+    accentColor: '#fb7185',
+    hairColor: '#f59e0b',
+    skinColor: '#f5d0bc',
+    outfitColor: '#be123c',
+  },
+  kasia: {
+    id: 'kasia',
+    nameAr: 'كاسيا',
+    roleAr: 'متمردة أنيقة • استدعاء مساند',
+    appearanceAr: 'مقاتلة متمرسة بإطلالة عصرية وجرأة في المواجهة',
+    abilityNameAr: 'دعم كاسيا',
+    abilityType: 'active',
+    sleeveColor: '#312e81',
+    gloveColor: '#1e1b4b',
+    accentColor: '#818cf8',
+    hairColor: '#451a03',
+    skinColor: '#f0cbb4',
+    outfitColor: '#3730a3',
+  },
+  fares: {
+    id: 'fares',
+    nameAr: 'فارس',
+    roleAr: 'درع حديدي • تقليل الضرر',
+    appearanceAr: 'مقاتل ثقيل بتجهيزات دفاعية متينة',
+    abilityNameAr: 'الحصن الحديدي',
+    abilityType: 'active',
+    sleeveColor: '#14532d',
+    gloveColor: '#052e16',
+    accentColor: '#4ade80',
+    hairColor: '#292524',
+    skinColor: '#d8ad8e',
+    outfitColor: '#166534',
+  },
+  zoro: {
+    id: 'zoro',
+    nameAr: 'زورو',
+    roleAr: 'تحكم عقلي • تحدّي هارد كور',
+    appearanceAr: 'شخصية غامضة بقدرات تحكم خارقة وهالة مظلمة',
+    abilityNameAr: 'السيطرة الذهنية',
+    abilityType: 'active',
+    sleeveColor: '#3b0764',
+    gloveColor: '#19032b',
+    accentColor: '#c084fc',
+    hairColor: '#111827',
+    skinColor: '#d4ab90',
+    outfitColor: '#4c1d95',
+  },
+  ahmed_youssef: {
+    id: 'ahmed_youssef',
+    nameAr: 'أحمد يوسف',
+    roleAr: 'إعصار المظلة • دوران 360°',
+    appearanceAr: 'مقاتل بمظلة حمراء ضخمة وعاصفة دورانية',
+    abilityNameAr: 'عاصفة المظلة',
+    abilityType: 'active',
+    sleeveColor: '#7f1d1d',
+    gloveColor: '#450a0a',
+    accentColor: '#f87171',
+    hairColor: '#18181b',
+    skinColor: '#e2b99b',
+    outfitColor: '#991b1b',
+  },
+};
+
+export const GAME_CONFIG: Record<string, number> = {
+  stickRadiusPx: 58,
+};
+
+export function getConfig(key: string): number {
+  return GAME_CONFIG[key] ?? 58;
+}
+
