@@ -945,4 +945,62 @@ export function getInitialReserveAmmo(
   const effectiveMag = getEffectiveWeaponMagSize(magSize, upgradeLevel);
   return effectiveMag * 3;
 }
+export function getWeaponSwapPhaseDuration(
+  phase: 'holster' | 'draw' | string = 'draw',
+): number {
+  if (phase === 'holster') return 0.22;
+  return 0.28;
+}
+
+export function getXpForNextLevel(level: number): number {
+  const safeLevel = Math.max(1, Math.floor(level || 1));
+  return Math.round(100 + (safeLevel - 1) * 75);
+}
+
+export function getZoroDurationSec(level = 1): number {
+  const safeLevel = Math.max(1, Math.min(MAX_CHARACTER_LEVEL, Math.floor(level || 1)));
+  return Math.round(12 + ((safeLevel - 1) / 4) * 8);
+}
+
+export const GOOFY_COMPANION = {
+  id: 'goofy',
+  nameAr: 'غوفي',
+  nameEn: 'Goofy',
+  cooldownSec: 25,
+  durationSec: 14,
+};
+
+export const HARDCORE_GROZA_KILLS_REQ = 75;
+
+export function isConcreteUpgradeableWeapon(weaponId: string): boolean {
+  return weaponId === 'groza' || weaponId === 'rifle' || weaponId === 'ak47';
+}
+
+export const KASIA_COOLDOWN_SEC = 24;
+export const MAGIC_PERK_IDS: string[] = ['juggernog', 'speed_cola', 'stamin_up', 'double_tap'];
+export const MAGIC_PERKS: Record<string, Record<string, unknown>> = {};
+export const MAX_AMMO_DROP_PROB = 0.12;
+export const SCOPE_OPTIONS: Array<{ id: string; labelAr: string; labelEn: string }> = [
+  { id: 'iron', labelAr: 'حديدية', labelEn: 'Iron' },
+  { id: 'reflex', labelAr: 'ريفلكس', labelEn: 'Reflex' },
+  { id: 'holo', labelAr: 'هولو', labelEn: 'Holo' },
+  { id: 'acog', labelAr: 'أكوج', labelEn: 'ACOG' },
+  { id: 'sniper', labelAr: 'قناص', labelEn: 'Sniper' },
+];
+export const SHALBAN_ABILITY_COOLDOWN_SEC = 22;
+export const SHALBAN_ABILITY_DURATION_SEC = 12;
+export const SHALBAN_DELIVERY_INTERVAL_SEC = 18;
+export const SHALBAN_POINTS_PULL_COST = 500;
+export const SISI_FIRST_SPIDER_LINE = 'الخيوط جاهزة، لا تتركوا أي أثر.';
+export const STOCK_OPTIONS: Array<{ id: string; labelAr: string; labelEn: string }> = [
+  { id: 'light', labelAr: 'خفيف', labelEn: 'Light' },
+  { id: 'heavy', labelAr: 'ثقيل', labelEn: 'Heavy' },
+  { id: 'tactical', labelAr: 'تكتيكي', labelEn: 'Tactical' },
+];
+export const THIRD_PERSON_BARKS: Record<string, string[]> = {};
+export const WEAPON_IDS: string[] = ['pistol', 'rifle', 'shotgun', 'smg', 'sniper'];
+export const WEAPON_UPGRADE_COLORS: string[] = ['#94a3b8', '#22c55e', '#3b82f6', '#a855f7', '#f59e0b', '#ef4444'];
+export const WEAPON_UPGRADE_COST: number[] = [0, 750, 1500, 2500, 4000, 6000];
+export const ZORO_COOLDOWN_SEC = 22;
+export const ZORO_SCARY_FORMS: string[] = ['shadow_beast', 'crimson_fang'];
 
