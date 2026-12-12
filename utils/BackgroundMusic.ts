@@ -46,3 +46,34 @@ export function stopBackgroundMusic(): void {
 
 export const backgroundMusic = new BackgroundMusic();
 export default BackgroundMusic;
+export function createSeamlessLoopBuffer(
+  audioContext: AudioContext,
+  buffer: AudioBuffer,
+  crossfadeSec = 0.05,
+): AudioBuffer {
+  try {
+    const length = buffer.length;
+    const channels = buffer.numberOfChannels;
+    const sampleRate = buffer.sampleRate;
+    const out = audioContext.createBuffer(channels, length, sampleRate);
+    const fadeSamples = Math.max(
+      0,
+      Math.min(Math.floor(length / 4), Math.floor(crossfadeSec * sampleRate)),
+    );
+
+    for (let ch = 0; ch < channels; ch++) {
+      const src = buffer.getChannelData(ch);
+      const dst = out.getChannelData(ch);
+      dst.set(src);
+
+      for (let i = 0; i < fadeSamples; i++) {
+        const t = i / Math.max(1, fadeSamples);
+        const tailIdx = length - fadeSamples + i;
+        dst[tailIdx] = src[tailIdx] * (1 - t) + src[i] * t;
+      }
+    }
+    return out;
+  } catch {
+    return buffer;
+  }
+}
