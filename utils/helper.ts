@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 
 export type GameState = Record<string, unknown> | string;
-export type MenuOverlay = Record<string, unknown> | string | null;
+export type MenuOverlayState = Record<string, unknown> | string | null;
 export type ZombieDeathAudioStatus = Record<string, unknown> | string | null;
 
 export interface GameAudioController {
@@ -57,9 +57,11 @@ export function useIsMobile(breakpointPx = 768): boolean {
 
   return isMobile;
 }
+
 export const MenuOverlay: React.FC<Record<string, unknown>> = () => {
   return null;
 };
+
 export const Overlay: React.FC<Record<string, unknown>> = () => {
   return null;
 };
@@ -89,6 +91,7 @@ export function createFixedStepper(step: number, min = 0, max = Infinity) {
     },
   };
 }
+
 export function drawAsset(
   ctx: CanvasRenderingContext2D | null | undefined,
   ..._args: unknown[]
@@ -100,7 +103,7 @@ export function drawBackground(
   ctx: CanvasRenderingContext2D | null | undefined,
   width = 1280,
   height = 720,
-  color = '#090d16',
+  color = "#090d16",
 ): void {
   if (!ctx) return;
   ctx.save();
@@ -113,5 +116,29 @@ export function formatTime(seconds: number): string {
   const total = Math.max(0, Math.floor(Number.isFinite(seconds) ? seconds : 0));
   const mins = Math.floor(total / 60);
   const secs = total % 60;
-  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+}
+
+export function prepareCanvas(
+  canvas: HTMLCanvasElement | null | undefined,
+  width = 1280,
+  height = 720,
+): CanvasRenderingContext2D | null {
+  if (!canvas) return null;
+  if (canvas.width !== width) canvas.width = width;
+  if (canvas.height !== height) canvas.height = height;
+  return canvas.getContext("2d");
+}
+
+export function shuffle<T>(items: T[]): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+export function useAssets<T = Record<string, unknown>>(): T {
+  return {} as T;
 }
