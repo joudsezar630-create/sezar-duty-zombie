@@ -1,0 +1,86 @@
+{
+  "schema": [
+    {
+      "name": "maxHealth",
+      "type": "number",
+      "label": "Player Max Health",
+      "default": 100,
+      "min": 50,
+      "max": 200,
+      "step": 10
+    },
+    {
+      "name": "fov",
+      "type": "number",
+      "label": "Ultra-Wide BodyCam FOV",
+      "default": 105,
+      "min": 75,
+      "max": 120,
+      "step": 2
+    },
+    {
+      "name": "playerSpeed",
+      "type": "number",
+      "label": "Player Base Speed",
+      "default": 5.6,
+      "min": 3.6,
+      "max": 9,
+      "step": 0.2
+    },
+    {
+      "name": "ragdollForceScale",
+      "type": "number",
+      "label": "Ragdoll Impact Force",
+      "default": 0.65,
+      "min": 0.3,
+      "max": 1.5,
+      "step": 0.05
+    },
+    {
+      "name": "recoilScale",
+      "type": "number",
+      "label": "Weapon Recoil Scale",
+      "default": 1.1,
+      "min": 0.4,
+      "max": 2.0,
+      "step": 0.1
+    },
+    {
+      "name": "mysteryBoxCost",
+      "type": "number",
+      "label": "Mystery Box Cost",
+      "default": 500,
+      "min": 200,
+      "max": 1000,
+      "step": 50
+    },
+    {
+      "name": "door1Cost",
+      "type": "number",
+      "label": "Door 1 Unlock Cost",
+      "default": 500,
+      "min": 150,
+      "max": 800,
+      "step": 50
+    },
+    {
+      "name": "door2Cost",
+      "type": "number",
+      "label": "Door 2 Unlock Cost",
+      "default": 800,
+      "min": 300,
+      "max": 1200,
+      "step": 50
+    }
+  ],
+  "values": {
+    "maxHealth": 100,
+    "fov": 105,
+    "playerSpeed": 5.6,
+    "ragdollForceScale": 0.65,
+    "recoilScale": 1.1,
+    "mysteryBoxCost": 500,
+    "door1Cost": 500,
+    "door2Cost": 800
+  }
+}
