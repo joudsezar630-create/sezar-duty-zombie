@@ -1,67 +1,283 @@
-import { useEffect, useState } from "react";
+import type {MusicTrack} from './utils/helper';
+import type {
+  ArmoryLoadout,
+  CharacterBarkEvent,
+  CharacterId,
+  CharacterRosterState,
+  CharacterSpec,
+  ConcreteTier,
+  ConcreteUpgradeSpec,
+  DifficultyId,
+  DifficultySpec,
+  DoorId,
+  GraphicsPresetId,
+  GraphicsSettings,
+  HudControlId,
+  HudControlOverride,
+  HudSettings,
+  MagicPerkId,
+  MagicPerkSpec,
+  MapId,
+  MysteryBoxSpotSpec,
+  PhysicsPropSpec,
+  Position3D,
+  PowerupDropKind,
+  ScopeId,
+  ScopeSpec,
+  StockId,
+  StockSpec,
+  WallWeaponSpec,
+  WeaponCustomization,
+  WeaponId,
+  WeaponSpec,
+  WindowBreachSpec,
+} from './types';
 
-export type GameState = Record<string, unknown> | string;
-export type MenuOverlay = Record<string, unknown> | string | null;
-export type ZombieDeathAudioStatus = Record<string, unknown> | string | null;
+export type {MusicTrack};
 
-export interface MusicTrack {
-  id: string;
-  title?: string;
-  url?: string;
-  loop?: boolean;
-  volume?: number;
-}
-
-export interface GameAudioController {
-  play: (soundName?: string) => void;
-  stop: (soundName?: string) => void;
-  playSfx: (soundName?: string) => void;
-  setMuted: (muted: boolean) => void;
-  muted: boolean;
-}
-
-export const gameAudio: GameAudioController = {
-  muted: false,
-  play: () => {},
-  stop: () => {},
-  playSfx: () => {},
-  setMuted(value: boolean) {
-    this.muted = value;
-  },
+export const THEME = {
+  bgDeep: '#0c1016',
+  panelBg: '#121822',
+  panelBorder: '#2a374b',
+  amber: '#f59e0b',
+  cyan: '#22d3ee',
+  danger: '#ef4444',
+  emerald: '#10b981',
+  violet: '#a855f7',
+  textPrimary: '#f1f5f9',
+  textMuted: '#94a3b8',
+  fontFamily: "'Cairo', 'Tajawal', system-ui, sans-serif",
+  borderRadius: '12px',
 };
 
-export function usePageVisibility(): boolean {
-  const [isVisible, setIsVisible] = useState<boolean>(() => {
-    if (typeof document === "undefined") return true;
-    return !document.hidden;
-  });
+export const DEFAULT_HUD_SETTINGS: HudSettings = {
+  hudScale: 1.0,
+  controlsScale: 1.0,
+  hudOpacity: 0.9,
+  crosshairScale: 1.0,
+  minimapOffsetX: 0,
+  minimapOffsetY: 0,
+  hudBarOffsetX: 0,
+  hudBarOffsetY: 0,
+  leftClawOffsetX: 0,
+  leftClawOffsetY: 0,
+  midRightOffsetX: 0,
+  midRightOffsetY: 0,
+  leftStickOffsetX: 0,
+  leftStickOffsetY: 0,
+  rightButtonsOffsetX: 0,
+  rightButtonsOffsetY: 0,
+  vitalsOffsetX: 0,
+  vitalsOffsetY: 0,
+  promptOffsetX: 0,
+  promptOffsetY: 0,
+  showRecStamp: true,
+  showCrosshair: true,
+  buttonOverrides: {},
+};
 
-  useEffect(() => {
-    if (typeof document === "undefined") return;
-    const handleVisibilityChange = () => {
-      setIsVisible(!document.hidden);
-    };
-    document.addEventListener("visibilitychange", handleVisibilityChange);
-    return () => {
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
-    };
-  }, []);
+export const DEFAULT_HUD_CONTROL_OVERRIDE: HudControlOverride = {
+  x: 0,
+  y: 0,
+  scale: 1.0,
+  opacity: 1.0,
+  visible: true,
+};
 
-  return isVisible;
+export const HUD_CONTROL_ITEMS: ReadonlyArray<{
+  id: HudControlId;
+  labelAr: string;
+  labelEn: string;
+  groupAr: string;
+  accentColor: string;
+  isTouchControl: boolean;
+}> = [
+  {id: 'minimap', labelAr: 'الرادار', labelEn: 'Radar', groupAr: 'أعلى', accentColor: '#facc15', isTouchControl: false},
+  {id: 'weaponSlots', labelAr: 'خانات الأسلحة', labelEn: 'Weapon Slots', groupAr: 'أعلى', accentColor: '#f59e0b', isTouchControl: false},
+  {id: 'ability', labelAr: 'القدرة', labelEn: 'Ability', groupAr: 'أعلى', accentColor: '#c084fc', isTouchControl: false},
+  {id: 'kick', labelAr: 'ركلة', labelEn: 'Kick', groupAr: 'أعلى', accentColor: '#fb923c', isTouchControl: false},
+  {id: 'fireLeft', labelAr: 'إطلاق يسار', labelEn: 'Fire Left', groupAr: 'يسار', accentColor: '#ef4444', isTouchControl: true},
+  {id: 'peekLeft', labelAr: 'ميل يسار', labelEn: 'Peek Left', groupAr: 'يسار', accentColor: '#fbbf24', isTouchControl: true},
+  {id: 'peekRight', labelAr: 'ميل يمين', labelEn: 'Peek Right', groupAr: 'يسار', accentColor: '#fbbf24', isTouchControl: true},
+  {id: 'prone', labelAr: 'انبطاح', labelEn: 'Prone', groupAr: 'يسار', accentColor: '#34d399', isTouchControl: true},
+  {id: 'joystick', labelAr: 'عصا الحركة', labelEn: 'Move Stick', groupAr: 'يسار', accentColor: '#22d3ee', isTouchControl: true},
+  {id: 'aim', labelAr: 'منظار ADS', labelEn: 'Scope ADS', groupAr: 'يمين', accentColor: '#38bdf8', isTouchControl: true},
+  {id: 'cycleScope', labelAr: 'تبديل السكوب', labelEn: 'Switch Scope', groupAr: 'يمين', accentColor: '#06b6d4', isTouchControl: true},
+  {id: 'bipod', labelAr: 'مسند 180°', labelEn: 'Bipod 180°', groupAr: 'يمين', accentColor: '#10b981', isTouchControl: true},
+  {id: 'reload', labelAr: 'تلقيم', labelEn: 'Reload', groupAr: 'يمين', accentColor: '#fde047', isTouchControl: true},
+  {id: 'jump', labelAr: 'قفز ×2', labelEn: 'Jump ×2', groupAr: 'يمين', accentColor: '#f59e0b', isTouchControl: true},
+  {id: 'crouchSlide', labelAr: 'تزحلق/انحناء', labelEn: 'Slide/Crouch', groupAr: 'يمين', accentColor: '#10b981', isTouchControl: true},
+  {id: 'fireRight', labelAr: 'إطلاق يمين', labelEn: 'Fire Right', groupAr: 'يمين', accentColor: '#ef4444', isTouchControl: true},
+  {id: 'heal', labelAr: 'إسعاف', labelEn: 'Heal/Medkit', groupAr: 'وسط', accentColor: '#10b981', isTouchControl: false},
+  {id: 'healthBar', labelAr: 'الصحة والطاقة', labelEn: 'Health & Boost', groupAr: 'وسط', accentColor: '#34d399', isTouchControl: false},
+  {id: 'grenade', labelAr: 'قنبلة', labelEn: 'Grenade', groupAr: 'وسط', accentColor: '#f87171', isTouchControl: false},
+  {id: 'prompt', labelAr: 'مربع التفاعل', labelEn: 'Interact Prompt', groupAr: 'وسط', accentColor: '#c084fc', isTouchControl: false},
+];
+
+export interface HudItemRect {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+  defaultLeft: number;
+  defaultTop: number;
+  scale: number;
+  opacity: number;
+  visible: boolean;
 }
 
-export function useIsMobile(breakpointPx = 768): boolean {
-  const [isMobile, setIsMobile] = useState<boolean>(() => {
-    if (typeof window === "undefined") return false;
-    return window.innerWidth < breakpointPx;
-  });
+export function getDefaultHudItemBase(
+  id: HudControlId,
+  stageW: number,
+  stageH: number,
+): {left: number; top: number; width: number; height: number} {
+  const cw = Math.max(320, Math.round(stageW));
+  const ch = Math.max(260, Math.round(stageH));
+  const isPortrait = ch > cw;
+  const isShort = !isPortrait && ch <= 460;
 
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const handleResize = () => setIsMobile(window.innerWidth < breakpointPx);
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, [breakpointPx]);
+  if (isPortrait) {
+    switch (id) {
+      case 'minimap':
+        return {left: 8, top: 8, width: 80, height: 80};
+      case 'weaponSlots':
+        return {left: cw - 190, top: 8, width: 182, height: 54};
+      case 'ability':
+        return {left: cw - 190, top: 68, width: 100, height: 28};
+      case 'kick':
+        return {left: cw - 84, top: 68, width: 76, height: 28};
+      case 'fireLeft':
+        return {left: 12, top: 248, width: 54, height: 54};
+      case 'peekLeft':
+        return {left: 12, top: 312, width: 42, height: 40};
+      case 'peekRight':
+        return {left: 60, top: 312, width: 42, height: 40};
+      case 'prone':
+        return {left: 108, top: 312, width: 48, height: 40};
+      case 'joystick':
+        return {left: 32, top: Math.max(366, ch - 192), width: 122, height: 122};
+      case 'aim':
+        return {left: cw - 66, top: 248, width: 56, height: 48};
+      case 'cycleScope':
+        return {left: cw - 128, top: 252, width: 54, height: 40};
+      case 'reload':
+        return {left: cw - 66, top: 306, width: 56, height: 42};
+      case 'bipod':
+        return {left: cw - 128, top: 306, width: 54, height: 42};
+      case 'jump':
+        return {left: cw - 160, top: Math.max(366, ch - 186), width: 54, height: 46};
+      case 'crouchSlide':
+        return {left: cw - 160, top: Math.max(420, ch - 130), width: 54, height: 46};
+      case 'fireRight':
+        return {left: cw - 96, top: Math.max(384, ch - 166), width: 64, height: 64};
+      case 'prompt':
+        return {left: Math.round((cw - 170) / 2), top: Math.max(358, ch - 242), width: 170, height: 42};
+      case 'heal':
+        return {left: 10, top: ch - 52, width: 62, height: 42};
+      case 'healthBar':
+        return {left: Math.round((cw - 140) / 2), top: ch - 52, width: 140, height: 42};
+      case 'grenade':
+        return {left: cw - 72, top: ch - 52, width: 62, height: 42};
+    }
+  }
 
-  return isMobile;
+  if (isShort) {
+    switch (id) {
+      case 'minimap':
+        return {left: 10, top: 8, width: 70, height: 70};
+      case 'fireLeft':
+        return {left: 90, top: 10, width: 52, height: 52};
+      case 'peekLeft':
+        return {left: 150, top: 12, width: 42, height: 38};
+      case 'peekRight':
+        return {left: 198, top: 12, width: 42, height: 38};
+      case 'prone':
+        return {left: 150, top: 58, width: 52, height: 36};
+      case 'joystick':
+        return {left: 32, top: Math.max(114, ch - 144), width: 120, height: 120};
+      case 'weaponSlots':
+        return {left: cw - 214, top: 8, width: 204, height: 52};
+      case 'ability':
+        return {left: cw - 214, top: 66, width: 114, height: 28};
+      case 'kick':
+        return {left: cw - 92, top: 66, width: 82, height: 28};
+      case 'aim':
+        return {left: cw - 68, top: 102, width: 58, height: 44};
+      case 'cycleScope':
+        return {left: cw - 134, top: 104, width: 56, height: 40};
+      case 'reload':
+        return {left: cw - 68, top: 154, width: 58, height: 40};
+      case 'bipod':
+        return {left: cw - 134, top: 154, width: 56, height: 40};
+      case 'jump':
+        return {left: cw - 170, top: Math.max(202, ch - 132), width: 56, height: 44};
+      case 'crouchSlide':
+        return {left: cw - 170, top: Math.max(252, ch - 80), width: 56, height: 44};
+      case 'fireRight':
+        return {left: cw - 102, top: Math.max(218, ch - 110), width: 68, height: 68};
+      case 'prompt':
+        return {left: Math.round((cw - 184) / 2), top: ch - 104, width: 184, height: 42};
+      case 'heal':
+        return {left: Math.round(cw / 2) - 160, top: ch - 50, width: 68, height: 40};
+      case 'healthBar':
+        return {left: Math.round(cw / 2) - 80, top: ch - 50, width: 160, height: 40};
+      case 'grenade':
+        return {left: Math.round(cw / 2) + 92, top: ch - 50, width: 68, height: 40};
+    }
+  }
+
+  const midY = Math.max(150, Math.round(ch * 0.36));
+  switch (id) {
+    case 'minimap':
+      return {left: 12, top: 10, width: 92, height: 92};
+    case 'fireLeft':
+      return {left: 16, top: Math.max(176, Math.round(ch * 0.3)), width: 58, height: 58};
+    case 'peekLeft':
+      return {left: 16, top: Math.max(246, Math.round(ch * 0.3) + 70), width: 46, height: 42};
+    case 'peekRight':
+      return {left: 70, top: Math.max(246, Math.round(ch * 0.3) + 70), width: 46, height: 42};
+    case 'prone':
+      return {left: 124, top: Math.max(246, Math.round(ch * 0.3) + 70), width: 54, height: 42};
+    case 'joystick':
+      return {left: 36, top: ch - 182, width: 148, height: 148};
+    case 'weaponSlots':
+      return {left: cw - 246, top: 10, width: 234, height: 58};
+    case 'ability':
+      return {left: cw - 246, top: 78, width: 134, height: 30};
+    case 'kick':
+      return {left: cw - 102, top: 78, width: 90, height: 30};
+    case 'aim':
+      return {left: cw - 80, top: midY, width: 64, height: 52};
+    case 'cycleScope':
+      return {left: cw - 152, top: midY + 4, width: 62, height: 44};
+    case 'reload':
+      return {left: cw - 80, top: midY + 64, width: 64, height: 46};
+    case 'bipod':
+      return {left: cw - 152, top: midY + 64, width: 62, height: 46};
+    case 'jump':
+      return {left: cw - 196, top: ch - 170, width: 62, height: 52};
+    case 'crouchSlide':
+      return {left: cw - 196, top: ch - 106, width: 62, height: 52};
+    case 'fireRight':
+      return {left: cw - 116, top: ch - 144, width: 76, height: 76};
+    case 'prompt':
+      return {left: Math.round((cw - 220) / 2), top: ch - 118, width: 220, height: 46};
+    case 'heal':
+      return {left: Math.round(cw / 2) - 182, top: ch - 56, width: 76, height: 44};
+    case 'healthBar':
+      return {left: Math.round(cw / 2) - 94, top: ch - 56, width: 188, height: 44};
+    case 'grenade':
+      return {left: Math.round(cw / 2) + 106, top: ch - 56, width: 76, height: 44};
+  }
 }
+
+export function getHudItemRect(
+  id: HudControlId,
+  settings: HudSettings,
+  stageW: number,
+  stageH: number,
+): HudItemRect {
+  const cw = Math.max(320, Math.round(stageW));
+  const ch = Math.max(260, Math.round(stageH));
+  const base = getDefaultHudItemBase(id, cw, ch);
+  const meta = HUD_CONTROL_ITEMS.find((i) => i
