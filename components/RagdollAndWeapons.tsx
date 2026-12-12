@@ -4,6 +4,8 @@ export type SisiCampaignCutsceneState = Record<string, unknown> | string | null;
 export type ZombieAnimState = Record<string, unknown> | string | null;
 export type CampaignSezarCutsceneAnimState = Record<string, unknown> | string | null;
 export type GoofyCompanionAnimState = Record<string, unknown> | string | null;
+export type ArmoryOrbitState = Record<string, unknown> | string | null;
+export type BodyCamWeaponAnimState = Record<string, unknown> | string | null;
 
 interface RagdollAndWeaponsProps {
   activeWeapon?: string;
@@ -22,6 +24,18 @@ export function RagdollAndWeapons({
       <mesh visible={false} />
     </group>
   );
+}
+
+export function AllyCompanion3D(props: Record<string, unknown>) {
+  return <group name="ally-companion-3d" userData={props} />;
+}
+
+export function ArmoryShowcase3D(props: Record<string, unknown>) {
+  return <group name="armory-showcase-3d" userData={props} />;
+}
+
+export function ArticulatedRagdoll(props: Record<string, unknown>) {
+  return <group name="articulated-ragdoll" userData={props} />;
 }
 
 export function DemonicBlackAura3D(props: Record<string, unknown>) {
