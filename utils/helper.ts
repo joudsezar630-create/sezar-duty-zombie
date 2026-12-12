@@ -142,3 +142,18 @@ export function shuffle<T>(items: T[]): T[] {
 export function useAssets<T = Record<string, unknown>>(): T {
   return {} as T;
 }
+export function useAutoFocus<T extends HTMLElement = HTMLElement>(
+  ref: React.RefObject<T | null> | { current: T | null } | null | undefined,
+  enabled = true,
+): void {
+  useEffect(() => {
+    if (!enabled) return;
+    ref?.current?.focus?.();
+  }, [ref, enabled]);
+}
+
+export function useInput<T = unknown>(initialValue: T) {
+  const [value, setValue] = useState<T>(initialValue);
+  const reset = () => setValue(initialValue);
+  return { value, setValue, onChange: setValue, reset };
+}
