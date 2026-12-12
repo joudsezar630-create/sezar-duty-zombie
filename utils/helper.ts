@@ -1,8 +1,56 @@
 import React, { useEffect, useState } from "react";
 
+export type GamePhase = string;
 export type GameState = Record<string, unknown> | string;
 export type MenuOverlayState = Record<string, unknown> | string | null;
 export type ZombieDeathAudioStatus = Record<string, unknown> | string | null;
+export type InputAction = string;
+export type MusicTrack = Record<string, unknown> | string;
+export type OverlayTone = "dark" | "light" | "accent" | "danger" | string;
+
+export interface Position {
+  x: number;
+  y: number;
+  z?: number;
+}
+
+export interface PointerState {
+  x: number;
+  y: number;
+  down: boolean;
+  button?: number;
+}
+
+export interface InputSnapshot {
+  keys?: Record<string, boolean>;
+  pointer?: PointerState;
+  [key: string]: unknown;
+}
+
+export interface Entity {
+  id?: string | number;
+  position?: Position;
+  [key: string]: unknown;
+}
+
+export interface SpriteConfig {
+  src?: string;
+  width?: number;
+  height?: number;
+  [key: string]: unknown;
+}
+
+export interface MenuOverlayProps {
+  visible?: boolean;
+  title?: string;
+  [key: string]: unknown;
+}
+
+export interface OverlayProps {
+  visible?: boolean;
+  tone?: OverlayTone;
+  [key: string]: unknown;
+}
 
 export interface GameAudioController {
   play: (soundName?: string) => void;
@@ -58,11 +106,11 @@ export function useIsMobile(breakpointPx = 768): boolean {
   return isMobile;
 }
 
-export const MenuOverlay: React.FC<Record<string, unknown>> = () => {
+export const MenuOverlay: React.FC<MenuOverlayProps> = () => {
   return null;
 };
 
-export const Overlay: React.FC<Record<string, unknown>> = () => {
+export const Overlay: React.FC<OverlayProps> = () => {
   return null;
 };
 
@@ -142,6 +190,7 @@ export function shuffle<T>(items: T[]): T[] {
 export function useAssets<T = Record<string, unknown>>(): T {
   return {} as T;
 }
+
 export function useAutoFocus<T extends HTMLElement = HTMLElement>(
   ref: React.RefObject<T | null> | { current: T | null } | null | undefined,
   enabled = true,
@@ -156,4 +205,20 @@ export function useInput<T = unknown>(initialValue: T) {
   const [value, setValue] = useState<T>(initialValue);
   const reset = () => setValue(initialValue);
   return { value, setValue, onChange: setValue, reset };
+}
+
+export function useModalDialog(initialOpen = false) {
+  const [isOpen, setIsOpen] = useState<boolean>(initialOpen);
+  const open = () => setIsOpen(true);
+  const close = () => setIsOpen(false);
+  const toggle = () => setIsOpen((prev) => !prev);
+  return { isOpen, setIsOpen, open, close, toggle };
+}
+
+export function useOverlayFocusNavigation(..._args: unknown[]) {
+  return {
+    focusedIndex: 0,
+    setFocusedIndex: (_idx: number) => {},
+    handleKeyDown: (_e: unknown) => {},
+  };
 }
