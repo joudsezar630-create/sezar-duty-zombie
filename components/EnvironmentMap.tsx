@@ -17,4 +17,8 @@ export function EnvironmentMap({
   );
 }
 
+export function FacilityEnvironment(props: Record<string, unknown>) {
+  return <EnvironmentMap {...(props as EnvironmentMapProps)} />;
+}
+
 export default EnvironmentMap;
