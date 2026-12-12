@@ -60,3 +60,32 @@ export function useIsMobile(breakpointPx = 768): boolean {
 export const MenuOverlay: React.FC<Record<string, unknown>> = () => {
   return null;
 };
+export const Overlay: React.FC<Record<string, unknown>> = () => {
+  return null;
+};
+
+export function clamp(value: number, min: number, max: number): number {
+  return Math.max(min, Math.min(max, value));
+}
+
+export function createFixedStepper(step: number, min = 0, max = Infinity) {
+  let current = clamp(min, min, max);
+  const safeStep = Math.max(0.0001, Math.abs(step || 1));
+  return {
+    get value() {
+      return current;
+    },
+    next() {
+      current = clamp(current + safeStep, min, max);
+      return current;
+    },
+    prev() {
+      current = clamp(current - safeStep, min, max);
+      return current;
+    },
+    reset(val = min) {
+      current = clamp(val, min, max);
+      return current;
+    },
+  };
+}
