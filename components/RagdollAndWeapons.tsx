@@ -38,6 +38,14 @@ export function ArticulatedRagdoll(props: Record<string, unknown>) {
   return <group name="articulated-ragdoll" userData={props} />;
 }
 
+export function BodyCamWeaponRig(props: Record<string, unknown>) {
+  return <group name="bodycam-weapon-rig" userData={props} />;
+}
+
+export function CampaignSezarCutscene3D(props: Record<string, unknown>) {
+  return <group name="campaign-sezar-cutscene-3d" userData={props} />;
+}
+
 export function DemonicBlackAura3D(props: Record<string, unknown>) {
   return <group name="demonic-black-aura-3d" userData={props} />;
 }
