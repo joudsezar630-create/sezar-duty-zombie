@@ -77,3 +77,44 @@ export function createSeamlessLoopBuffer(
     return buffer;
   }
 }
+export interface AudioBoundaries {
+  startSec: number;
+  endSec: number;
+}
+
+export interface BackgroundMusicProps {
+  src?: string;
+  volume?: number;
+  loop?: boolean;
+}
+
+export function scanAudioBoundaries(
+  buffer: AudioBuffer,
+  threshold = 0.01,
+): AudioBoundaries {
+  try {
+    const length = buffer.length;
+    const sampleRate = buffer.sampleRate || 44100;
+    const data = buffer.numberOfChannels > 0 ? buffer.getChannelData(0) : null;
+    if (!data || length === 0) {
+      return { startSec: 0, endSec: buffer.duration || 0 };
+    }
+
+    let startIdx = 0;
+    while (startIdx < length && Math.abs(data[startIdx]) < threshold) {
+      startIdx++;
+    }
+
+    let endIdx = length - 1;
+    while (endIdx > startIdx && Math.abs(data[endIdx]) < threshold) {
+      endIdx--;
+    }
+
+    return {
+      startSec: startIdx / sampleRate,
+      endSec: (endIdx + 1) / sampleRate,
+    };
+  } catch {
+    return { startSec: 0, endSec: buffer.duration || 0 };
+  }
+}
