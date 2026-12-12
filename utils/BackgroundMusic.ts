@@ -4,6 +4,12 @@ export interface BackgroundMusicOptions {
   track?: string;
 }
 
+export interface SeamlessLoopResult {
+  buffer: AudioBuffer;
+  startSec?: number;
+  endSec?: number;
+}
+
 export class BackgroundMusic {
   public volume: number;
   public loop: boolean;
@@ -46,6 +52,7 @@ export function stopBackgroundMusic(): void {
 
 export const backgroundMusic = new BackgroundMusic();
 export default BackgroundMusic;
+
 export function createSeamlessLoopBuffer(
   audioContext: AudioContext,
   buffer: AudioBuffer,
@@ -77,6 +84,7 @@ export function createSeamlessLoopBuffer(
     return buffer;
   }
 }
+
 export interface AudioBoundaries {
   startSec: number;
   endSec: number;
