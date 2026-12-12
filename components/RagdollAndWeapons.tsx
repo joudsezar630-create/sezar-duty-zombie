@@ -48,4 +48,8 @@ export function WrathShockwave3D(props: Record<string, unknown>) {
   return <group name="wrath-shockwave-3d" userData={props} />;
 }
 
+export function ZombieVisual(props: Record<string, unknown>) {
+  return <group name="zombie-visual" userData={props} />;
+}
+
 export default RagdollAndWeapons;
