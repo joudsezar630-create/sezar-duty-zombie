@@ -852,4 +852,90 @@ export function getEffectiveWeaponMagSize(
   );
   return Math.max(1, Math.round(safeBase * (1 + safeUpgrade * 0.25)));
 }
+export const WEAPON_UPGRADE_POWER_MULT: number[] = [
+  1.0,
+  1.2,
+  1.45,
+  1.75,
+  2.1,
+  2.5,
+];
+
+export const WEAPON_UPGRADE_TIER_LABELS_AR: string[] = [
+  'أساسي',
+  'مطور I',
+  'مطور II',
+  'مطور III',
+  'نخبوي IV',
+  'أسطوري V',
+];
+
+export const WEAPONS: Partial<Record<WeaponId, WeaponSpec>> &
+  Record<string, WeaponSpec> = {
+  pistol: {
+    id: 'pistol' as WeaponId,
+    nameAr: 'مسدس ميداني • Pistol',
+    nameEn: 'Pistol',
+    category: 'sidearm',
+    damage: 28,
+    fireRate: 6.5,
+    magSize: 15,
+    reloadTime: 1.25,
+    wallCost: 0,
+    ammoCost: 250,
+    accentColor: '#94a3b8',
+  },
+  rifle: {
+    id: 'rifle' as WeaponId,
+    nameAr: 'بندقية هجومية • Assault Rifle',
+    nameEn: 'Assault Rifle',
+    category: 'rifle',
+    damage: 38,
+    fireRate: 9.2,
+    magSize: 30,
+    reloadTime: 1.65,
+    wallCost: 1200,
+    ammoCost: 600,
+    accentColor: '#f59e0b',
+  },
+  shotgun: {
+    id: 'shotgun' as WeaponId,
+    nameAr: 'شوتغان قتالي • Combat Shotgun',
+    nameEn: 'Combat Shotgun',
+    category: 'shotgun',
+    damage: 85,
+    fireRate: 2.1,
+    magSize: 8,
+    reloadTime: 1.9,
+    wallCost: 1400,
+    ammoCost: 700,
+    accentColor: '#ef4444',
+  },
+  smg: {
+    id: 'smg' as WeaponId,
+    nameAr: 'رشاش خفيف • SMG',
+    nameEn: 'SMG',
+    category: 'smg',
+    damage: 26,
+    fireRate: 12.0,
+    magSize: 36,
+    reloadTime: 1.45,
+    wallCost: 1100,
+    ammoCost: 550,
+    accentColor: '#22d3ee',
+  },
+  sniper: {
+    id: 'sniper' as WeaponId,
+    nameAr: 'قناص بعيد المدى • Sniper',
+    nameEn: 'Sniper Rifle',
+    category: 'sniper',
+    damage: 145,
+    fireRate: 1.5,
+    magSize: 6,
+    reloadTime: 2.2,
+    wallCost: 1800,
+    ammoCost: 900,
+    accentColor: '#a855f7',
+  },
+};
 
