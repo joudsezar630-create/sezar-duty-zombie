@@ -938,4 +938,21 @@ export const WEAPONS: Partial<Record<WeaponId, WeaponSpec>> &
     accentColor: '#a855f7',
   },
 };
+export function getInitialReserveAmmo(
+  magSize: number,
+  upgradeLevel = 0,
+): number {
+  const effectiveMag = getEffectiveWeaponMagSize(magSize, upgradeLevel);
+  return effectiveMag * 3;
+}
+
+export function getKasiaDurationSec(level: number): number {
+  const t = (Math.max(1, Math.min(MAX_CHARACTER_LEVEL, level)) - 1) / 4;
+  return Math.round(12 + t * 10);
+}
+
+export function getSisiCooldown(level: number): number {
+  const t = (Math.max(1, Math.min(MAX_CHARACTER_LEVEL, level)) - 1) / 4;
+  return Math.round(22 - t * 9);
+}
 
