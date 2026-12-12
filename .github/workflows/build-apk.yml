@@ -19,7 +19,7 @@ jobs:
           node-version: '20'
 
       - name: Install dependencies
-        run: npm install
+        run: npm install && npm install lucide-react
 
       - name: Build web bundle
         run: npm run build
