@@ -26,6 +26,14 @@ export function RagdollAndWeapons({
   );
 }
 
+export function ActiveGrenade3D(props: Record<string, unknown>) {
+  return <group name="active-grenade-3d" userData={props} />;
+}
+
+export function AhmedRedUmbrella3D(props: Record<string, unknown>) {
+  return <group name="ahmed-red-umbrella-3d" userData={props} />;
+}
+
 export function AllyCompanion3D(props: Record<string, unknown>) {
   return <group name="ally-companion-3d" userData={props} />;
 }
@@ -56,6 +64,10 @@ export function DragonVisual(props: Record<string, unknown>) {
 
 export function GoofyCompanion3D(props: Record<string, unknown>) {
   return <group name="goofy-companion-3d" userData={props} />;
+}
+
+export function MechanicalExplosion3D(props: Record<string, unknown>) {
+  return <group name="mechanical-explosion-3d" userData={props} />;
 }
 
 export function ShalbanYellowAuraFlight3D(props: Record<string, unknown>) {
