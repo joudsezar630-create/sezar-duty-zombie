@@ -722,4 +722,66 @@ export const GAME_CONFIG: Record<string, number> = {
 export function getConfig(key: string): number {
   return GAME_CONFIG[key] ?? 58;
 }
+export const CAMPAIGN_MAP_LOCATIONS: Record<string, MapLocationSpec[]> = {
+  ...MAP_LOCATIONS,
+};
+
+export const CAMPAIGN_STAGES: Array<{
+  id: string;
+  mapId: MapId;
+  titleAr: string;
+  titleEn: string;
+  targetWave: number;
+  descAr: string;
+}> = [
+  {
+    id: 'stage_1_outbreak',
+    mapId: 'outbreak_town' as MapId,
+    titleAr: 'المرحلة 1 • شرارة التفشّي',
+    titleEn: 'Stage 1 • Outbreak Spark',
+    targetWave: 5,
+    descAr: 'تأمين الساحة المركزية وصد الموجات الأولى من الزومبي.',
+  },
+  {
+    id: 'stage_2_quarry',
+    mapId: 'ashwood_quarry' as MapId,
+    titleAr: 'المرحلة 2 • صدى المحجر',
+    titleEn: 'Stage 2 • Quarry Echo',
+    targetWave: 10,
+    descAr: 'القتال في تضاريس المحجر المفتوحة مع ضغط أعلى.',
+  },
+];
+
+export const CAMPAIGN_ZOMBIE_WINDOWS: Array<{
+  stageId: string;
+  startWave: number;
+  endWave: number;
+  maxActiveZombies: number;
+  spawnIntervalSec: number;
+}> = [
+  {
+    stageId: 'stage_1_outbreak',
+    startWave: 1,
+    endWave: 5,
+    maxActiveZombies: 18,
+    spawnIntervalSec: 1.6,
+  },
+  {
+    stageId: 'stage_2_quarry',
+    startWave: 6,
+    endWave: 12,
+    maxActiveZombies: 26,
+    spawnIntervalSec: 1.25,
+  },
+];
+
+export const CHARACTER_BARKS: Partial<Record<CharacterId, CharacterBarkEvent[]>> &
+  Record<string, CharacterBarkEvent[]> = {
+  caesar: [],
+  sisi: [],
+  kasia: [],
+  fares: [],
+  zoro: [],
+  ahmed_youssef: [],
+};
 
