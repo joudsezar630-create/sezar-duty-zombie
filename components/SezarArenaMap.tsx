@@ -17,4 +17,8 @@ export function SezarArenaMap({
   );
 }
 
+export function SezarArenaEnvironment(props: Record<string, unknown>) {
+  return <SezarArenaMap {...(props as SezarArenaMapProps)} />;
+}
+
 export default SezarArenaMap;
