@@ -344,3 +344,47 @@ export const GRAPHICS_PRESETS: Record<string, Record<string, unknown>> = {
   medium: { shadows: true, postProcessing: false, resolutionScale: 1 },
   high: { shadows: true, postProcessing: true, resolutionScale: 1 },
 };
+export function getWeaponAmmoTypeLabel(weaponId: string): string {
+  if (weaponId === 'sniper') return '7.62mm';
+  if (weaponId === 'shotgun') return '12G';
+  if (weaponId === 'smg') return '9mm';
+  return '5.56mm';
+}
+
+export const HUD_CONTROL_ITEMS: Array<{ id: string; labelAr: string }> = [
+  { id: 'fire', labelAr: 'إطلاق النار' },
+  { id: 'aim', labelAr: 'تصويب' },
+  { id: 'reload', labelAr: 'إعادة تعبئة' },
+  { id: 'jump', labelAr: 'قفز' },
+  { id: 'sprint', labelAr: 'ركض سريع' },
+];
+
+export const MAIN_MENU_TIPS: string[] = [
+  'طوّر سلاحك باستمرار لمواجهة موجات الزومبي المتقدمة.',
+  'استخدم قدرات الشخصيات في اللحظات الحرجة لقلب المعركة.',
+];
+
+export const MAP_IDS: string[] = ['arena', 'hq'];
+
+export const STOCK_IDS: string[] = ['light', 'heavy', 'tactical'];
+
+export const THEME: Record<string, string> = {
+  primary: '#a855f7',
+  secondary: '#22d3ee',
+  accent: '#f59e0b',
+  danger: '#ef4444',
+};
+
+export const WEAPON_CATEGORIES: string[] = [
+  'sidearm',
+  'rifle',
+  'shotgun',
+  'smg',
+  'sniper',
+];
+
+export const ZOMBIE_DEATH_AUDIO_CONFIG: Record<string, unknown> = {
+  enabled: true,
+  volume: 0.75,
+  pitchVariance: 0.15,
+};
