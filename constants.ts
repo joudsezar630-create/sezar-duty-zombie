@@ -784,4 +784,61 @@ export const CHARACTER_BARKS: Partial<Record<CharacterId, CharacterBarkEvent[]>>
   zoro: [],
   ahmed_youssef: [],
 };
+export const MJ3_HEAT_THRESHOLD_ROUNDS = 24;
+export const RARE_POWERUP_DROP_PROB = 0.08;
+
+export interface PowerupDropSpec {
+  id: PowerupDropKind;
+  nameAr: string;
+  nameEn: string;
+  accentColor: string;
+  durationSec: number;
+}
+
+export const POWERUP_DROP_META: Partial<Record<PowerupDropKind, PowerupDropSpec>> &
+  Record<string, PowerupDropSpec> = {
+  max_ammo: {
+    id: 'max_ammo' as PowerupDropKind,
+    nameAr: 'ذخيرة كاملة • Max Ammo',
+    nameEn: 'Max Ammo',
+    accentColor: '#22d3ee',
+    durationSec: 0,
+  },
+  double_points: {
+    id: 'double_points' as PowerupDropKind,
+    nameAr: 'نقاط مضاعفة • 2x Points',
+    nameEn: 'Double Points',
+    accentColor: '#f59e0b',
+    durationSec: 30,
+  },
+  insta_kill: {
+    id: 'insta_kill' as PowerupDropKind,
+    nameAr: 'قتل فوري • Insta-Kill',
+    nameEn: 'Insta-Kill',
+    accentColor: '#ef4444',
+    durationSec: 25,
+  },
+  nuke: {
+    id: 'nuke' as PowerupDropKind,
+    nameAr: 'صاعقة تطهير • Nuke',
+    nameEn: 'Nuke',
+    accentColor: '#a855f7',
+    durationSec: 0,
+  },
+  carpenter: {
+    id: 'carpenter' as PowerupDropKind,
+    nameAr: 'ترميم التحصينات • Carpenter',
+    nameEn: 'Carpenter',
+    accentColor: '#10b981',
+    durationSec: 0,
+  },
+};
+
+export const SCOPE_IDS: ScopeId[] = [
+  'iron' as ScopeId,
+  'reflex' as ScopeId,
+  'holo' as ScopeId,
+  'acog' as ScopeId,
+  'sniper' as ScopeId,
+];
 
