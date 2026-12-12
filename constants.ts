@@ -285,3 +285,62 @@ export function getHudItemRect(
   const y = typeof custom?.y === 'number' ? custom.y : Math.max(16, viewportHeight - height - 24);
   return { x, y, width, height };
 }
+export const CAMPAIGN_STAGE2_INTRO_BEATS: string[] = [
+  'بداية المرحلة الثانية وتصاعد التهديد.',
+];
+
+export const CHARACTER_IDS: string[] = [
+  'caesar',
+  'ahmed_youssef',
+  'fares',
+  'kasia',
+  'sisi',
+  'zoro',
+];
+
+export const CONCRETE_TIERS: Array<{ tier: number; labelAr: string; mult: number }> = [
+  { tier: 1, labelAr: 'طبقة I', mult: 1.15 },
+  { tier: 2, labelAr: 'طبقة II', mult: 1.3 },
+  { tier: 3, labelAr: 'طبقة III', mult: 1.5 },
+];
+
+export function createDefaultLoadout(): Record<string, unknown> {
+  return {
+    primaryWeapon: 'rifle',
+    secondaryWeapon: 'pistol',
+    scope: 'iron',
+    stock: 'light',
+  };
+}
+
+export function createDefaultRoster(): string[] {
+  return [...CHARACTER_IDS];
+}
+
+export const DEFAULT_GRAPHICS_SETTINGS: Record<string, unknown> = {
+  preset: 'medium',
+  shadows: true,
+  postProcessing: true,
+  resolutionScale: 1,
+};
+
+export const DEFAULT_HUD_CONTROL_OVERRIDE: Record<string, unknown> = {};
+
+export const DEFAULT_HUD_SETTINGS: Record<string, unknown> = {
+  opacity: 0.9,
+  scale: 1,
+  showHints: true,
+};
+
+export const DIFFICULTY_IDS: string[] = [
+  'easy',
+  'normal',
+  'hard',
+  'hardcore',
+];
+
+export const GRAPHICS_PRESETS: Record<string, Record<string, unknown>> = {
+  low: { shadows: false, postProcessing: false, resolutionScale: 0.75 },
+  medium: { shadows: true, postProcessing: false, resolutionScale: 1 },
+  high: { shadows: true, postProcessing: true, resolutionScale: 1 },
+};
