@@ -272,3 +272,16 @@ export const WEAPONS: Partial<Record<WeaponId, WeaponSpec>> &
 };
 export const ZORO_COOLDOWN_SEC = 22;
 export const ZORO_SCARY_FORMS: string[] = ['shadow_beast', 'crimson_fang'];
+export function getHudItemRect(
+  id: string,
+  settings?: Record<string, unknown>,
+  viewportWidth = 1280,
+  viewportHeight = 720,
+) {
+  const custom = settings && typeof settings === 'object' ? (settings as Record<string, any>)[id] : null;
+  const width = typeof custom?.width === 'number' ? custom.width : 84;
+  const height = typeof custom?.height === 'number' ? custom.height : 84;
+  const x = typeof custom?.x === 'number' ? custom.x : Math.max(16, viewportWidth - width - 24);
+  const y = typeof custom?.y === 'number' ? custom.y : Math.max(16, viewportHeight - height - 24);
+  return { x, y, width, height };
+}
