@@ -841,4 +841,15 @@ export const SCOPE_IDS: ScopeId[] = [
   'acog' as ScopeId,
   'sniper' as ScopeId,
 ];
+export function getEffectiveWeaponMagSize(
+  baseMagSize: number,
+  upgradeLevel = 0,
+): number {
+  const safeBase = Math.max(1, Math.floor(baseMagSize || 30));
+  const safeUpgrade = Math.max(
+    0,
+    Math.min(MAX_WEAPON_UPGRADES, Math.floor(upgradeLevel || 0)),
+  );
+  return Math.max(1, Math.round(safeBase * (1 + safeUpgrade * 0.25)));
+}
 
